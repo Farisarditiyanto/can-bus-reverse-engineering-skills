@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scripts": {
+    "setup": {
+      "enabled": true,
+      "command": "uv venv --allow-existing --seed --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt"
+    },
+    "check": {
+      "enabled": true,
+      "command": ".venv/bin/python .hoplite/cek.py"
+    }
+  }
+}
