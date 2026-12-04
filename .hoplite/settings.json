@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "scripts": {
+    "setup": {
+      "enabled": true,
+      "command": "([ -x .venv/bin/python ] || python3 -m venv .venv) && .venv/bin/python -m pip install --disable-pip-version-check -r requirements.txt"
+    },
+    "check": {
+      "enabled": true,
+      "command": ".venv/bin/python -m compileall -q .claude/skills && .venv/bin/python -c 'import glob, json, subprocess, sys, cantools; sys.path.insert(0, \".claude/skills/cansub-reverse-engineering/scripts\"); import common; scripts = sorted(p for p in glob.glob(\".claude/skills/*/scripts/*.py\") if not p.endswith(\"/common.py\")); [subprocess.run([sys.executable, p, \"--help\"], check=True, stdout=subprocess.DEVNULL) for p in scripts]; dbcs = sorted(glob.glob(\".claude/skills/**/*.dbc\", recursive=True)); [cantools.database.load_file(p) for p in dbcs]; jsons = sorted(glob.glob(\".claude/**/*.json\", recursive=True)); [json.load(open(p, encoding=\"utf-8\")) for p in jsons]; print(f\"OK: {len(scripts)} CLI scripts, {len(dbcs)} DBC files, {len(jsons)} JSON files verified\")'"
+    }
+  }
+}
